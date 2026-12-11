@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty or singleton vertex type and empty arc relation are harmless cases of a zero adjacency matrix.",
+      "clause": "finite-loopless-digraph",
+      "conclusion": "Each loopless input proceeds to the symmetry hypotheses and the complex diagonalizability claim.",
+      "definitions": "A Fintype instance equips the vertex type with a finite enumeration, and arc is the directed binary edge relation.",
+      "dependencies": "The fragment uses finite types and Prop-valued relations directly. Reindexing by a finite cardinal preserves the graph and its matrix.",
+      "hypotheses": "Irreflexivity is the sole graph-formation hypothesis. Opposite directed arcs may coexist and multiplicities are absent.",
+      "nonvacuity": "Finite cycles and complete loopless digraphs provide ordinary finite directed-relation inputs.",
+      "quantifiers": "The graph ranges universally over finite vertex types and all binary relations on each type. Looplessness ranges over every vertex.",
+      "scope_and_credit": "The opening paragraph of Razafimahatratra defines finite digraphs and confirms zero diagonal entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity preserves every arc relation, including on empty and singleton vertex types.",
+      "clause": "full-automorphism-group",
+      "conclusion": "All later symmetry conditions range over the vertex permutations satisfying this predicate.",
+      "definitions": "An automorphism preserves and reflects arc membership under the same permutation of both endpoints.",
+      "dependencies": "Equiv.Perm gives a vertex bijection and the biconditional supplies preservation and reflection.",
+      "hypotheses": "The predicate is defined for each relation supplied by the outer graph quantifiers. It imposes no symmetry on that relation.",
+      "nonvacuity": "The predicate always admits the identity and admits other permutations when they preserve the given arcs.",
+      "quantifiers": "The predicate tests every vertex permutation on every ordered pair of vertices.",
+      "scope_and_credit": "The full group corresponds to the automorphism group in the first two paragraphs of the reprinted source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the two trivial partitions coincide. Any convention excluding the empty vertex set affects only a zero matrix case.",
+      "clause": "vertex-primitivity",
+      "conclusion": "Taken together, the two predicates give exactly the transitivity and trivial-partition requirements for primitivity.",
+      "definitions": "A Setoid represents a partition through its equivalence classes. Equality gives singleton classes and the total relation gives the one-block case.",
+      "dependencies": "The fragment uses Setoid equivalence relations and the full graph automorphism predicate already defined above.",
+      "hypotheses": "The invariant-partition implication uses preservation and reflection of equivalence by every graph automorphism.",
+      "nonvacuity": "On two vertices, the loopless digraph with both opposite arcs has a transitive automorphism group and only trivial partitions.",
+      "quantifiers": "For each ordered pair of vertices an automorphism may depend on that pair. Every equivalence relation is tested for invariance.",
+      "scope_and_credit": "The second paragraph of the reprinted source explicitly defines primitive groups through the same two trivial partitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no arcs, the pairwise implication is vacuous and the graph has a diagonal zero adjacency matrix.",
+      "clause": "arc-transitivity",
+      "conclusion": "The predicate expresses one orbit on nonempty arc sets under the induced action on ordered pairs.",
+      "definitions": "The same graph automorphism maps the source to the source and the destination to the destination.",
+      "dependencies": "The predicate reuses Equiv.Perm and the tested membership predicate and needs no group action instance.",
+      "hypotheses": "Both directed pairs must belong to the graph relation. The action tests graph automorphisms on the entire relation.",
+      "nonvacuity": "For the two-vertex digraph with both opposite arcs the vertex swap witnesses transitivity on those arcs.",
+      "quantifiers": "For any two ordered pairs that are arcs, the statement asks for an automorphism depending on the pair of arcs.",
+      "scope_and_credit": "The second paragraph of the reprinted source gives arc transitivity as transitivity on the directed relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph has the zero matrix. Its diagonal form works with the identity as the change of basis.",
+      "clause": "adjacency-matrix",
+      "conclusion": "The entry is one for an arc and zero otherwise, so the matrix records exactly the directed adjacency.",
+      "definitions": "The matrix has complex entries and the first index is the source of the arc while the second is its destination.",
+      "dependencies": "The local classical decision on arc membership lets the definition choose the corresponding complex scalar.",
+      "hypotheses": "The defining test is membership in the directed relation. Irreflexivity gives zero on the diagonal.",
+      "nonvacuity": "A single directed arc contributes one to its own entry regardless of the membership of the reversed pair.",
+      "quantifiers": "Every ordered vertex pair determines a single matrix entry, with both indices ranging over the same finite vertex type.",
+      "scope_and_credit": "The first paragraph of the reprinted source specifies the same row, column and entry conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is invertible in every finite size and gives the required similarity when the adjacency matrix is already diagonal.",
+      "clause": "complex-diagonalizability",
+      "conclusion": "The stated product equation expresses that the adjacency matrix is similar to the selected diagonal matrix by that change of basis.",
+      "definitions": "IsUnit on the square matrix means multiplicative invertibility. Matrix.diagonal builds a diagonal matrix from the indexed scalars.",
+      "dependencies": "Mathlib supplies the complex scalars, finite matrix operations, the square matrix ring and the diagonal constructor.",
+      "hypotheses": "The change-of-basis matrix must be a unit of the complex square matrix ring, with both index sets equal to the vertex type.",
+      "nonvacuity": "For a zero adjacency matrix the identity and the all-zero diagonal function witness the existence claim.",
+      "quantifiers": "For each graph where the hypotheses hold there exist a complex change of basis and one complex scalar for each diagonal entry.",
+      "scope_and_credit": "The first paragraph of the reprinted source explicitly requires the same invertible and diagonal complex matrices and the same equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing empty vertex or arc sets under the pairwise action convention adds only zero adjacency cases.",
+      "clause": "universal-conjecture",
+      "conclusion": "The conclusion is positive complex adjacency diagonalizability. A qualifying graph without that property refutes the universal proposition.",
+      "definitions": "Vertex primitivity is the conjunction of vertex transitivity and the triviality of invariant partitions, and arc transitivity uses ordered arcs.",
+      "dependencies": "The proposition uses the definitions recorded in the preceding clauses and imports Mathlib for the underlying mathematical objects.",
+      "hypotheses": "The curried hypotheses require both parts of vertex primitivity together with arc transitivity and the outer irreflexivity condition.",
+      "nonvacuity": "The two-vertex digraph with arcs in both directions meets all the hypotheses, so the antecedent has genuine instances.",
+      "quantifiers": "The preceding outer binders quantify over every finite directed graph. The implication asks for diagonalizability for each graph meeting the conditions.",
+      "scope_and_credit": "Li, Xia, Zhou, and Zhu are credited for the conjecture. Razafimahatratra restates it and supplies its written refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6bd9b538a6677ac502270a3b9987b6198a7f47fb42505b2b262d5089901344bb",
+  "repository": "lean4human/L4H-20261211-154132-AEF3-VertexPrimitiveArcTransitiveDigraphsAreDiagonalizable",
+  "reviewer_operation": "site-review-85f5IzYIO-swp8lXUQcUa2RKnuquv3nNZFppVHkMcqU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original universal conjecture is explicitly reproduced as Conjecture One point One in the fixed preprint. Its first two introductory paragraphs specify all definitions used in the source statement. The seven clauses account for the graph domain, the full automorphism group, both symmetry hypotheses, the adjacency matrix, complex diagonalizability and the original positive implication. The separately cited Theorem One point Two is a written refutation, and each of its qualifying examples suffices for the negation of this universal statement.",
+  "source_digest": "afe76ea7880b26ff9706115f39fc93fa92ce61a5b9619e034a8f6679de83fa50",
+  "target_id": "proposition"
+}

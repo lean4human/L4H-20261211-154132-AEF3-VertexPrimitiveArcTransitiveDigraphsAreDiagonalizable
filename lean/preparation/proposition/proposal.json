@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X=(V,R)$, where $V$ is finite and $R$ is an irreflexive relation on $V$.",
+      "id": "finite-loopless-digraph",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] (arc : V → V → Prop),\n    (∀ u, ¬ arc u u) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The automorphisms of $X$ are the permutations of $V$ that preserve $R$ in both directions.",
+      "id": "full-automorphism-group",
+      "lean_fragment": "    let isAutomorphism : Equiv.Perm V → Prop := fun e =>\n      ∀ u v, arc (e u) (e v) ↔ arc u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vertex primitivity means that this group acts transitively on $V$ and that its only invariant partitions are the singleton partition and the one-block partition.",
+      "id": "vertex-primitivity",
+      "lean_fragment": "    let vertexTransitive : Prop :=\n      ∀ u v : V, ∃ e : Equiv.Perm V, isAutomorphism e ∧ e u = v\n    let onlyTrivialInvariantPartitions : Prop :=\n      ∀ r : Setoid V,\n        (∀ e : Equiv.Perm V, isAutomorphism e →\n          ∀ u v : V, r.r (e u) (e v) ↔ r.r u v) →\n        (∀ u v : V, r.r u v ↔ u = v) ∨ (∀ u v : V, r.r u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Arc transitivity means that this group acts transitively on the ordered pairs in $R$.",
+      "id": "arc-transitivity",
+      "lean_fragment": "    let arcTransitive : Prop :=\n      ∀ u v x y : V, arc u v → arc x y →\n        ∃ e : Equiv.Perm V, isAutomorphism e ∧ e u = x ∧ e v = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency matrix $A$ is indexed by $V$, with $A_{uv}=1$ when $(u,v)\\in R$ and $A_{uv}=0$ otherwise.",
+      "id": "adjacency-matrix",
+      "lean_fragment": "    let A : Matrix V V ℂ :=\n      open Classical in fun u v => if arc u v then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Diagonalizability means that there exist an invertible complex matrix $P$ and a complex diagonal matrix $D$, both indexed by $V$, such that $AP=PD$.",
+      "id": "complex-diagonalizability",
+      "lean_fragment": "    let diagonalizable : Prop :=\n      open Classical in\n        ∃ (P : Matrix V V ℂ) (d : V → ℂ),\n          IsUnit P ∧ A * P = P * Matrix.diagonal d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every finite vertex-primitive arc-transitive digraph has an adjacency matrix that is diagonalizable over $\\mathbb{C}$.",
+      "id": "universal-conjecture",
+      "lean_fragment": "    vertexTransitive → onlyTrivialInvariantPartitions → arcTransitive → diagonalizable",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d02e667c2b557578d9fdb35b42b6d57f5af3b6f0",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture for every finite loopless digraph using its full automorphism group, ordered arcs, and an invertible complex change of basis.",
+      "credit": "Li, Xia, Zhou, and Zhu proposed the conjecture. Razafimahatratra reproduced it and disproved it in Theorem One point Two of the introduction by giving vertex-primitive arc-transitive Cayley digraphs whose adjacency matrices are not diagonalizable.",
+      "motivation": "The conjecture asks whether strong symmetry of a directed graph forces its complex adjacency matrix to be diagonalizable.",
+      "statement": "Every finite vertex-primitive arc-transitive digraph has an adjacency matrix that is diagonalizable over $\\mathbb{C}$.",
+      "title": "Li, Xia, Zhou, and Zhu’s conjecture on diagonalizability of vertex-primitive arc-transitive digraphs"
+    },
+    "zh": {
+      "contribution": "目标对所有有限无自环有向图陈述原猜想，以全自同构群定义顶点本原性和有序弧的传递性，并用可逆复矩阵刻画可对角化。",
+      "credit": "Li、Xia、Zhou 与 Zhu 提出了原猜想。Razafimahatratra 转引该猜想，并在引言的定理一点二中构造邻接矩阵不可对角化的顶点本原弧传递凯莱有向图，给出否证。",
+      "motivation": "这个猜想追问有向图的顶点本原性与弧传递性能否共同保证邻接矩阵在复数域上可对角化。",
+      "statement": "每个有限顶点本原弧传递有向图的邻接矩阵都在 $\\mathbb{C}$ 上可对角化。",
+      "title": "Li、Xia、Zhou 与 Zhu 关于顶点本原弧传递有向图可对角化的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-154132-AEF3-VertexPrimitiveArcTransitiveDigraphsAreDiagonalizable",
+  "review_scope": {
+    "boundary_cases": "The pairwise formulation allows empty vertex and arc sets. Their adjacency matrix is zero, so these conventions have no effect on the universal conjecture or its refutation.",
+    "correspondence": {
+      "conclusion": "The adjacency matrix has an invertible complex change of basis to a complex diagonal matrix, with the product equality stated in the source.",
+      "correspondence": "Partitions correspond to equivalence relations and diagonal matrices to diagonal-entry functions. The finite vertex type indexes both matrix dimensions.",
+      "definitions": "Use finite loopless directed relations, the full automorphism group, vertex transitivity and trivial invariant partitions, ordered arc transitivity, and the complex adjacency matrix.",
+      "hypotheses": "The input is a finite vertex type with an irreflexive directed relation whose automorphisms act primitively on vertices and transitively on ordered arcs.",
+      "reviewer": "site-review-85f5IzYIO-swp8lXUQcUa2RKnuquv3nNZFppVHkMcqU",
+      "scope": "The original conjecture ranges over all finite digraphs with the stated symmetries. The later Cayley family gives counterexamples, and the fourth section asks separate questions about that family.",
+      "source_statement": "The introduction of the fixed Razafimahatratra preprint explicitly restates Conjecture Two point One by Li, Xia, Zhou, and Zhu, as the universal diagonalizability conjecture."
+    },
+    "dependencies": "The target imports Mathlib and defines the graph predicates and adjacency itself. The mathematical scope of the prior refutation is verified from Theorem One point Two and its proof in the third section.",
+    "domains": "The vertex type is finite and can be relabelled by a set of the corresponding finite cardinality. Arcs are ordered pairs of distinct vertices and all matrix entries are complex.",
+    "nonvacuity": "The two-vertex digraph with an arc in each direction satisfies vertex primitivity and arc transitivity. The cited theorem supplies nontrivial digraphs satisfying the same hypotheses.",
+    "preparer": "site-publication-d02e667c2b557578d9fdb35b42b6d57f5af3b6f0",
+    "reviewer": "site-review-85f5IzYIO-swp8lXUQcUa2RKnuquv3nNZFppVHkMcqU",
+    "source_sha256": "afe76ea7880b26ff9706115f39fc93fa92ce61a5b9619e034a8f6679de83fa50",
+    "target_digest": "41a22b8c2b7e463737c7a07db0cae63e3df6420515323df9cd36146c1a668caf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Y. Li",
+      "B. Xia",
+      "S. Zhou",
+      "W. Zhu"
+    ],
+    "locator": "Conjecture Two point One in Li, Xia, Zhou, and Zhu, reproduced as Conjecture One point One in Section One of Razafimahatratra",
+    "path": "README.md",
+    "prior_credit": "Li, Xia, Zhou, and Zhu proposed the conjecture in Combinatorica. Razafimahatratra reproduced the conjecture and disproved it in Theorem One point Two by constructing vertex-primitive arc-transitive Cayley digraphs with non-diagonalizable adjacency matrices.",
+    "revision": "d02e667c2b557578d9fdb35b42b6d57f5af3b6f0",
+    "sha256": "afe76ea7880b26ff9706115f39fc93fa92ce61a5b9619e034a8f6679de83fa50"
+  },
+  "source_digest": "afe76ea7880b26ff9706115f39fc93fa92ce61a5b9619e034a8f6679de83fa50",
+  "sources": {
+    "README.md": {
+      "sha256": "afe76ea7880b26ff9706115f39fc93fa92ce61a5b9619e034a8f6679de83fa50"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (arc : V → V → Prop),\n    (∀ u, ¬ arc u u) →\n    let isAutomorphism : Equiv.Perm V → Prop := fun e =>\n      ∀ u v, arc (e u) (e v) ↔ arc u v\n    let vertexTransitive : Prop :=\n      ∀ u v : V, ∃ e : Equiv.Perm V, isAutomorphism e ∧ e u = v\n    let onlyTrivialInvariantPartitions : Prop :=\n      ∀ r : Setoid V,\n        (∀ e : Equiv.Perm V, isAutomorphism e →\n          ∀ u v : V, r.r (e u) (e v) ↔ r.r u v) →\n        (∀ u v : V, r.r u v ↔ u = v) ∨ (∀ u v : V, r.r u v)\n    let arcTransitive : Prop :=\n      ∀ u v x y : V, arc u v → arc x y →\n        ∃ e : Equiv.Perm V, isAutomorphism e ∧ e u = x ∧ e v = y\n    let A : Matrix V V ℂ :=\n      open Classical in fun u v => if arc u v then 1 else 0\n    let diagonalizable : Prop :=\n      open Classical in\n        ∃ (P : Matrix V V ℂ) (d : V → ℂ),\n          IsUnit P ∧ A * P = P * Matrix.diagonal d\n    vertexTransitive → onlyTrivialInvariantPartitions → arcTransitive → diagonalizable\n",
+    "state": "preparing",
+    "target_digest": "41a22b8c2b7e463737c7a07db0cae63e3df6420515323df9cd36146c1a668caf"
+  },
+  "target_id": "proposition"
+}
