@@ -24,6 +24,30 @@
           "value": "原猜想问顶点本原性与弧传递性合在一起能否推出可对角化。反例表明，满足这两个对称性条件的有向图仍可具有不可对角化的邻接矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The pairwise formulation allows empty vertex and arc sets. Their adjacency matrix is zero, so these conventions have no effect on the universal conjecture or its refutation.",
+        "correspondence": {
+          "conclusion": "The adjacency matrix has an invertible complex change of basis to a complex diagonal matrix, with the product equality stated in the source.",
+          "correspondence": "Partitions correspond to equivalence relations and diagonal matrices to diagonal-entry functions. The finite vertex type indexes both matrix dimensions.",
+          "definitions": "Use finite loopless directed relations, the full automorphism group, vertex transitivity and trivial invariant partitions, ordered arc transitivity, and the complex adjacency matrix.",
+          "hypotheses": "The input is a finite vertex type with an irreflexive directed relation whose automorphisms act primitively on vertices and transitively on ordered arcs.",
+          "reviewer": "site-review-85f5IzYIO-swp8lXUQcUa2RKnuquv3nNZFppVHkMcqU",
+          "scope": "The original conjecture ranges over all finite digraphs with the stated symmetries. The later Cayley family gives counterexamples, and the fourth section asks separate questions about that family.",
+          "source_statement": "The introduction of the fixed Razafimahatratra preprint explicitly restates Conjecture Two point One by Li, Xia, Zhou, and Zhu, as the universal diagonalizability conjecture."
+        },
+        "dependencies": "The target imports Mathlib and defines the graph predicates and adjacency itself. The mathematical scope of the prior refutation is verified from Theorem One point Two and its proof in the third section.",
+        "domains": "The vertex type is finite and can be relabelled by a set of the corresponding finite cardinality. Arcs are ordered pairs of distinct vertices and all matrix entries are complex.",
+        "evidence": {
+          "audit_sha256": "a3bf00148ef9edc9390971a65c768ec69521bb9ffbe26c551c59702926174b86",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6bd9b538a6677ac502270a3b9987b6198a7f47fb42505b2b262d5089901344bb"
+        },
+        "nonvacuity": "The two-vertex digraph with an arc in each direction satisfies vertex primitivity and arc transitivity. The cited theorem supplies nontrivial digraphs satisfying the same hypotheses.",
+        "preparer": "site-publication-d02e667c2b557578d9fdb35b42b6d57f5af3b6f0",
+        "reviewer": "site-review-85f5IzYIO-swp8lXUQcUa2RKnuquv3nNZFppVHkMcqU",
+        "source_sha256": "afe76ea7880b26ff9706115f39fc93fa92ce61a5b9619e034a8f6679de83fa50",
+        "target_digest": "41a22b8c2b7e463737c7a07db0cae63e3df6420515323df9cd36146c1a668caf"
+      },
       "source": {
         "authors": [
           "Y. Li",
@@ -37,7 +61,7 @@
         "revision": "d02e667c2b557578d9fdb35b42b6d57f5af3b6f0",
         "sha256": "afe76ea7880b26ff9706115f39fc93fa92ce61a5b9619e034a8f6679de83fa50"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41a22b8c2b7e463737c7a07db0cae63e3df6420515323df9cd36146c1a668caf"
     }
   }
