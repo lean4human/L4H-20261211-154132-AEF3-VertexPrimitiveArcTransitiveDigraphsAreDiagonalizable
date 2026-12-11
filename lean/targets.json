@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-154132-AEF3-VertexPrimitiveArcTransitiveDigraphsAreDiagonalizable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every finite vertex-primitive arc-transitive digraph has an adjacency matrix that is diagonalizable over $\\mathbb{C}$.",
+          "title": "Li, Xia, Zhou, and Zhu’s conjecture on diagonalizability of vertex-primitive arc-transitive digraphs",
+          "value": "The conjecture asks whether vertex primitivity and arc transitivity together force diagonalizability. The counterexamples show that these symmetry conditions allow a non-diagonalizable adjacency matrix."
+        },
+        "zh": {
+          "statement": "每个有限顶点本原弧传递有向图的邻接矩阵都在 $\\mathbb{C}$ 上可对角化。",
+          "title": "Li、Xia、Zhou 与 Zhu 关于顶点本原弧传递有向图可对角化的猜想",
+          "value": "原猜想问顶点本原性与弧传递性合在一起能否推出可对角化。反例表明，满足这两个对称性条件的有向图仍可具有不可对角化的邻接矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Y. Li",
+          "B. Xia",
+          "S. Zhou",
+          "W. Zhu"
+        ],
+        "locator": "Conjecture Two point One in Li, Xia, Zhou, and Zhu, reproduced as Conjecture One point One in Section One of Razafimahatratra",
+        "path": "README.md",
+        "prior_credit": "Li, Xia, Zhou, and Zhu proposed the conjecture in Combinatorica. Razafimahatratra reproduced the conjecture and disproved it in Theorem One point Two by constructing vertex-primitive arc-transitive Cayley digraphs with non-diagonalizable adjacency matrices.",
+        "revision": "d02e667c2b557578d9fdb35b42b6d57f5af3b6f0",
+        "sha256": "afe76ea7880b26ff9706115f39fc93fa92ce61a5b9619e034a8f6679de83fa50"
+      },
+      "state": "preparing",
+      "target_digest": "41a22b8c2b7e463737c7a07db0cae63e3df6420515323df9cd36146c1a668caf"
+    }
+  }
 }
